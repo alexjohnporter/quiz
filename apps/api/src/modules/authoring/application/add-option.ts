@@ -28,7 +28,7 @@ export class AddOptionToQuestionUseCase implements UseCase<
     const created = question.addOption(input.option)
     if (!created.ok) return err(new AppError(created.error.message, 'VALIDATION', 422))
 
-    const saved = await this.quizzes.addOption(input.questionId, created.value)
+    const saved = await this.quizzes.addOption(input.quizId, input.questionId, created.value)
     return ok(toOptionDetail(saved))
   }
 }

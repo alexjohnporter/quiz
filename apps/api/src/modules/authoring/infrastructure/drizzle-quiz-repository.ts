@@ -117,17 +117,27 @@ export class DrizzleQuizRepository implements QuizRepository {
           position: option.position,
         })
       }
+      await tx
+        .update(quizTable)
+        .set({ updatedAt: new Date() })
+        .where(eq(quizTable.id, quizId))
     })
     return question
   }
 
-  async addOption(questionId: string, option: Option): Promise<Option> {
-    await this.db.insert(optionTable).values({
-      id: option.id,
-      questionId,
-      text: option.text,
-      isCorrect: option.isCorrect,
-      position: option.position,
+  async addOption(quizId: string, questionId: string, option: Option): Promise<Option> {
+    await this.db.transaction(async (tx) => {
+      await tx.insert(optionTable).values({
+        id: option.id,
+        questionId,
+        text: option.text,
+        isCorrect: option.isCorrect,
+        position: option.position,
+      })
+      await tx
+        .update(quizTable)
+        .set({ updatedAt: new Date() })
+        .where(eq(quizTable.id, quizId))
     })
     return option
   }

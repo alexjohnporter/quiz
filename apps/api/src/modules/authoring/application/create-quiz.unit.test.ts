@@ -24,7 +24,7 @@ function fakeRepository(): QuizRepository {
     save: vi.fn(async (quiz: Quiz) => quiz),
     findById: vi.fn(async () => null),
     addQuestion: vi.fn(async (_quizId: string, question: Question) => question),
-    addOption: vi.fn(async (_questionId: string, option: Option) => option),
+    addOption: vi.fn(async (_quizId: string, _questionId: string, option: Option) => option),
   }
 }
 

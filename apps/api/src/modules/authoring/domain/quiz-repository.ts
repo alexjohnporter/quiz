@@ -6,5 +6,5 @@ export interface QuizRepository {
   save(quiz: Quiz): Promise<Quiz>
   findById(id: string): Promise<Quiz | null>
   addQuestion(quizId: string, question: Question): Promise<Question>
-  addOption(questionId: string, option: Option): Promise<Option>
+  addOption(quizId: string, questionId: string, option: Option): Promise<Option>
 }

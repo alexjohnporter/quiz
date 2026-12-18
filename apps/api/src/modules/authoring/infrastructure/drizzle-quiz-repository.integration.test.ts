@@ -110,7 +110,7 @@ describe('DrizzleQuizRepository', () => {
 
     const addedOption = extra.value.addOption({ text: 'Maybe', isCorrect: false })
     if (!addedOption.ok) throw new Error('fixture invalid')
-    await repo.addOption(addedQuestion.id, addedOption.value)
+    await repo.addOption(saved.id, addedQuestion.id, addedOption.value)
 
     const withOption = await repo.findById(saved.id)
     const question = withOption?.questions.find((q) => q.id === addedQuestion.id)
