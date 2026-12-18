@@ -1,0 +1,28 @@
+{
+  "name": "quiz-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.14.4",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @quiz/db generate",
+    "db:migrate": "pnpm --filter @quiz/db migrate"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-plugin-boundaries": "^7.4.5",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
