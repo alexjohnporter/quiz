@@ -135,11 +135,11 @@ Use cases stamp `actorId` on domain events (e.g. `quiz_created`, `answer_submitt
 
 ## 7. Data Model (PostgreSQL / Drizzle)
 
-- **users / sessions / accounts / verifications** — BetterAuth core schema (Drizzle adapter).
-- **quizzes** — id, ownerId (FK users), title, description, status (`draft` | `published`), timestamps.
-- **questions** — id, quizId, type (`multiple_choice` | `true_false`), prompt, durationMs, order.
-- **options** — id, questionId, text, isCorrect, order.
-- **game_summaries** — id, quizId, roomCode, startedAt, endedAt, playerCount, scores (jsonb).
+- **user / session / account / verification** — BetterAuth core schema (Drizzle adapter).
+- **quiz** — id, ownerId (FK user), title, description, status (`draft` | `published`), timestamps.
+- **question** — id, quizId, type (`multiple_choice` | `true_false` | `picture_round` | `music_round`), prompt, payload (jsonb, type-specific), durationMs, position.
+- **option** — id, questionId, text, isCorrect, position.
+- **game_summary** — id, quizId, roomCode, startedAt, endedAt, playerCount, scores (jsonb).
 
 ---
 
