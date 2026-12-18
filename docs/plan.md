@@ -1,6 +1,6 @@
 # Real-Time Quiz App — Implementation Plan
 
-> **Status:** Plan complete — scaffold not yet generated (awaiting build agent).
+> **Status:** M1–M4 complete (scaffold, schema, reference slice + question/option creation, auth). Remaining: M5 AI generation, M6 engine.
 > **Target directory:** `/home/alex/sites/quiz-app`
 > **Related:** `quiz-app-spec-v1.1.md` (full product spec, same plan folder)
 
@@ -165,8 +165,8 @@ Use cases stamp `actorId` on domain events (e.g. `quiz_created`, `answer_submitt
 
 1. **Scaffold** — pnpm workspace, Turborepo, TS/ESLint(boundaries)/Prettier, Docker Compose (Postgres + Redis), empty `web` + `api` apps, `@quiz/shared` + `@quiz/db`.
 2. **Drizzle schema** — BetterAuth core + quizzes/questions/options/game_summaries; initial migration.
-3. **Reference slice** — `CreateQuiz` end-to-end in `authoring` (entity → repo interface → use case → Drizzle repo → route → DI wiring) with unit + integration tests, boundary checks green.
-4. **Auth** — BetterAuth in Hono, email/password, `requireAuth` middleware, session cookie.
+3. **Reference slice** ✓ — `CreateQuiz` + `AddQuestionToQuiz` + `AddOptionToQuestion` end-to-end in `authoring` (entities → `QuizRepository` port → use cases → `DrizzleQuizRepository` + `payload` jsonb↔entity mapper → Hono routes → DI) with unit + integration tests, boundary checks green.
+4. **Auth** ✓ — BetterAuth in Hono (Drizzle adapter), email/password, `requireAuth` middleware, session cookie; authoring routes behind `requireAuth`.
 5. **AI generation** — `LLMProvider` port + OpenAI adapter; input moderation + structured-output validation; draft review flow.
 6. **Engine** — Redis room state machine, WS server, join/lock, atomic answer locking, scoring, answer_reveal + final_podium.
 
@@ -174,8 +174,8 @@ Use cases stamp `actorId` on domain events (e.g. `quiz_created`, `answer_submitt
 
 ## 10. Reference Vertical Slice
 
-`authoring` → `CreateQuiz`:
-`Quiz` entity + `QuizRepository` interface → `CreateQuizUseCase` (+ input/output DTOs) → `DrizzleQuizRepository` → Hono route (`POST /quizzes`, behind `requireAuth`) → container wiring. Unit test the use case with a mocked repo; integration test against Postgres.
+`authoring` → `CreateQuiz` (+ `AddQuestionToQuiz`, `AddOptionToQuestion`):
+`Quiz`/`Question`/`Option` entities + `QuizRepository` interface → use cases (+ input/output DTOs) → `DrizzleQuizRepository` (with `payload` jsonb ↔ typed media mapper) → Hono routes (`POST /quizzes`, `POST /quizzes/:quizId/questions`, `POST /quizzes/:quizId/questions/:questionId/options`, all behind `requireAuth`) → container wiring. Unit test the use cases with a mocked repo; integration test against Postgres.
 
 ---
 

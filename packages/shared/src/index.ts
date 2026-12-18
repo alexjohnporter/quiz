@@ -1,4 +1,5 @@
 export * from './quiz-types'
+export * from './quiz-schemas'
 export * from './room-code'
 export * from './scoring'
 export * from './ws-events'

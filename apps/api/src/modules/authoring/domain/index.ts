@@ -1,4 +1,6 @@
-/**
- * authoring.domain — Quiz, Question, Option entities and the QuizRepository port.
- * Implemented in Milestone 3 (reference vertical slice).
- */
+export * from './option'
+export * from './question'
+export * from './quiz'
+export * from './quiz-repository'
+export * from './quiz-validation-error'
+export * from './quiz-events'
