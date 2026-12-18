@@ -10,7 +10,7 @@ Real-time multiplayer quiz application.
 ## Milestones
 
 - [x] M1 — Scaffold (monorepo, tooling, Docker Compose, apps + packages)
-- [ ] M2 — Drizzle schema + migration
+- [x] M2 — Drizzle schema + migration
 - [ ] M3 — Reference slice: `CreateQuiz` in `authoring`
 - [ ] M4 — Auth (BetterAuth in Hono, email/password)
 - [ ] M5 — AI generation (`LLMProvider` + OpenAI)

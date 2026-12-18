@@ -8,8 +8,10 @@ Tick milestones off as they complete. Details in [`plan.md`](./plan.md#9-milesto
   monorepo (pnpm + Turborepo), TS/ESLint/Prettier, Docker Compose, `apps/web`, `apps/api`, `packages/shared`, `packages/db`.
   _Verified: `pnpm install` + `pnpm typecheck` + `pnpm lint` + web `vite build` + API smoke test all pass._
 
-- [ ] **M2 — Drizzle schema**
-  BetterAuth core + quizzes/questions/options/game_summaries; first migration.
+- [x] **M2 — Drizzle schema**
+  BetterAuth core (`user`/`session`/`account`/`verification`) + `quiz`/`question`/`option`/`game_summary`
+  (singular tables), `question.payload` jsonb seam, first migration (`drizzle/0000_flowery_shriek.sql`).
+  _Verified: `pnpm typecheck` + `pnpm lint` green; migration generated._
 
 - [ ] **M3 — Reference slice**
   `CreateQuiz` end-to-end in `authoring` (entity → repo port → use case → Drizzle repo → route → DI).
@@ -25,4 +27,4 @@ Tick milestones off as they complete. Details in [`plan.md`](./plan.md#9-milesto
 
 ---
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-18_
