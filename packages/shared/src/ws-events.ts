@@ -1,8 +1,4 @@
-export type GameState =
-  | 'lobby'
-  | 'question_active'
-  | 'answer_reveal'
-  | 'final_podium'
+export type GameState = 'lobby' | 'question_active' | 'answer_reveal' | 'final_podium'
 
 // Server -> client
 export type WsServerEvent =

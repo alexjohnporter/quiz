@@ -1,3 +1,1 @@
-/**
- * authoring.presentation — Hono routes: /quizzes, /quizzes/:id, /quizzes/generate.
- */
+export * from './authoring.routes'

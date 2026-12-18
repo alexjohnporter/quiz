@@ -11,10 +11,13 @@ Real-time multiplayer quiz application.
 
 - [x] M1 — Scaffold (monorepo, tooling, Docker Compose, apps + packages)
 - [x] M2 — Drizzle schema + migration
-- [ ] M3 — Reference slice: `CreateQuiz` in `authoring`
-- [ ] M4 — Auth (BetterAuth in Hono, email/password)
+- [x] M3 — Reference slice: `CreateQuiz` + question/option creation in `authoring`
+- [x] M4 — Auth (BetterAuth in Hono, email/password)
 - [ ] M5 — AI generation (`LLMProvider` + OpenAI)
 - [ ] M6 — Engine (Redis state machine + WebSockets)
+
+## To Do
+- Create a standard error response type for apiCr
 
 ## Stack
 

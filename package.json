@@ -14,6 +14,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "pnpm --filter @quiz/api test",
+    "test:unit": "pnpm --filter @quiz/api test:unit",
+    "test:integration": "pnpm --filter @quiz/api test:integration",
     "db:generate": "pnpm --filter @quiz/db generate",
     "db:migrate": "pnpm --filter @quiz/db migrate"
   },

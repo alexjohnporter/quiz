@@ -8,6 +8,22 @@ export type QuestionType = (typeof QUESTION_TYPES)[number]
 
 export type QuizStatus = 'draft' | 'published'
 
+export const DEFAULT_QUESTION_DURATION_MS = 20000
+
+/** The authenticated user shape exposed to the presentation layer via middleware. */
+export interface SessionUser {
+  id: string
+  email: string
+  name: string
+}
+
+/** Hono request `Variables` carried by the `requireAuth` middleware. */
+export interface ApiEnv {
+  Variables: {
+    user: SessionUser
+  }
+}
+
 export interface QuestionOptionInput {
   text: string
   isCorrect: boolean
@@ -15,7 +31,7 @@ export interface QuestionOptionInput {
 
 interface QuestionInputBase {
   prompt: string
-  durationMs: number
+  durationMs?: number
 }
 
 /**
@@ -43,6 +59,37 @@ export interface QuizSummary {
   description: string
   status: QuizStatus
   questionCount: number
+  createdAt: string
+  updatedAt: string
+}
+
+// ---- Read DTOs (API responses) ----
+
+export interface OptionDetail {
+  id: string
+  text: string
+  isCorrect: boolean
+  position: number
+}
+
+export interface QuestionDetail {
+  id: string
+  type: QuestionType
+  prompt: string
+  durationMs: number
+  position: number
+  imageUrl: string | null
+  audioUrl: string | null
+  options: OptionDetail[]
+}
+
+export interface QuizDetail {
+  id: string
+  ownerId: string
+  title: string
+  description: string
+  status: QuizStatus
+  questions: QuestionDetail[]
   createdAt: string
   updatedAt: string
 }
